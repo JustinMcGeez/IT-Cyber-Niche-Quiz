@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IT / Cyber Niche Quiz (60Q - Crisp)</title>
+  <style>
+    :root{
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --shadow: 0 8px 28px rgba(0,0,0,0.06);
+      --shadow2: 0 2px 10px rgba(0,0,0,0.05);
+
+      --red:#e74c3c;
+      --orange:#f39c12;
+      --neutral:#e5e7eb;
+      --green:#27ae60;
+      --green2:#2ecc71;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.35;
+    }
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    /* Header */
+    .header{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247,247,248,0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229,231,235,0.7);
+      padding: 14px 0 12px;
+      margin-bottom: 14px;
+    }
+    .header-inner{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+    }
+    h1{ margin:0; font-size: 22px; letter-spacing: -0.02em; }
+    .subtitle{ margin:6px 0 0; color:var(--muted); font-size: 13px; }
+    .legend{
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .legend .chip{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.75);
+      border-radius: 999px;
+    }
+    .dot{ width:10px; height:10px; border-radius: 999px; display:inline-block; }
+    .dot.red{ background: var(--red); }
+    .dot.neutral{ background: #9ca3af; }
+    .dot.green{ background: var(--green); }
+
+    .right{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      min-width: 340px;
+    }
+    .progress-wrap{
+      min-width: 240px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.7);
+      border-radius: 12px;
+      box-shadow: var(--shadow2);
+    }
+    .progress-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progressbar{
+      height: 10px;
+      background: #eceff3;
+      border-radius: 999px;
+      overflow:hidden;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .progressbar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--green2), var(--green));
+      transition: width 220ms ease;
+    }
+
+    /* Cards */
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin: 14px 0;
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing:-0.01em;
+    }
+    .muted{ color: var(--muted); }
+    .small{ font-size: 13px; }
+
+    /* Questions */
+    .q{
+      margin: 12px 0;
+      padding: 12px;
+      border: 1px solid #eff1f4;
+      border-radius: 14px;
+      background: #fff;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+    .q-title{
+      font-weight: 650;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .q.missing{
+      border-color: rgba(231,76,60,0.55);
+      background: #fff5f5;
+    }
+
+    /* Likert */
+    .likert{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.06);
+
+      /* gradient behind choices: red -> neutral -> green */
+      background: linear-gradient(
+        90deg,
+        rgba(231,76,60,0.35) 0%,
+        rgba(243,156,18,0.28) 27%,
+        rgba(229,231,235,0.55) 50%,
+        rgba(46,204,113,0.28) 73%,
+        rgba(39,174,96,0.35) 100%
+      );
+    }
+    .opt{
+      position: relative;
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.10);
+      cursor:pointer;
+      user-select:none;
+
+      background: rgba(255,255,255,0.78);
+      color: #111827;
+      transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .opt:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .opt input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+    .opt .num{
+      font-weight: 800;
+      width: 18px;
+      text-align:center;
+    }
+    .opt .tag{
+      font-size: 11px;
+      color: rgba(17,24,39,0.65);
+      border: 1px solid rgba(0,0,0,0.08);
+      background: rgba(255,255,255,0.55);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .opt-1{ --opt: #e74c3c; }
+    .opt-2{ --opt: #f39c12; }
+    .opt-3{ --opt: #9ca3af; }
+    .opt-4{ --opt: #2ecc71; }
+    .opt-5{ --opt: #27ae60; }
+
+    .opt.selected{
+      background: var(--opt);
+      border-color: rgba(0,0,0,0.06);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+      transform: translateY(-1px);
+    }
+    .opt.selected .tag{
+      color: rgba(255,255,255,0.92);
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* Buttons */
+    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    button{
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor:pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+      font-weight: 650;
+    }
+    button:hover{
+      background: #f7f7f7;
+      box-shadow: var(--shadow2);
+      transform: translateY(-1px);
+    }
+    button.primary{
+      border-color: rgba(39,174,96,0.45);
+      background: linear-gradient(180deg, rgba(46,204,113,0.18), rgba(39,174,96,0.10));
+    }
+    button.secondary{
+      border-color: rgba(17,24,39,0.12);
+      background: #fff;
+    }
+    button.ghost{
+      background: transparent;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.7);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .error{
+      color: #b00020;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display:none;
+    }
+
+    /* Results */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 900px){
+      .grid{ grid-template-columns: 1fr 1fr; }
+    }
+    .bar{
+      height: 10px;
+      background: #eceff3;
+      border-radius: 999px;
+      overflow:hidden;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .bar > div{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--green2), var(--green));
+      transition: width 240ms ease;
+    }
+
+    .top3{ margin:0; padding-left: 18px; }
+    .fit{ font-weight: 900; }
+    .hr{ height: 1px; background: #eef0f3; margin: 12px 0; }
+
+    .footer{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="container">
+      <div class="header-inner">
+        <div>
+          <h1>IT / Cyber Niche Quiz</h1>
+          <div class="subtitle">60 statements → dimension profile + Top 3 role recommendations. Answers auto-save locally.</div>
+          <div class="legend">
+            <span class="chip"><span class="dot red"></span>Disagree</span>
+            <span class="chip"><span class="dot neutral"></span>Neutral</span>
+            <span class="chip"><span class="dot green"></span>Agree</span>
+            <span class="pill">No data leaves your browser</span>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <span id="progressText">0/60 answered</span>
+              <span class="muted" id="progressPct">0%</span>
+            </div>
+            <div class="progressbar"><div id="progressFill"></div></div>
+          </div>
+          <button id="btnReset" class="ghost" title="Clear saved answers">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Questions</h2>
+      <div class="muted small">Scale: 1=Strongly Disagree … 5=Strongly Agree</div>
+      <div id="quiz"></div>
+    </div>
+
+    <!-- Bottom actions (as requested) -->
+    <div class="card" id="actions">
+      <div id="error" class="error"></div>
+      <div class="row">
+        <button id="btnScore" class="primary">Score my results</button>
+        <button id="btnNextMissing" class="secondary">Jump to next unanswered</button>
+        <button id="btnExport" class="secondary" title="Copy your answers + scores to clipboard">Export JSON</button>
+      </div>
+      <div id="status" class="muted small" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card" id="resultsCard" style="display:none;">
+      <h2>Results</h2>
+      <div id="results"></div>
+    </div>
+
+    <div class="footer">Tip: after scoring, you can Export JSON and paste it back to me to tune weights/questions.</div>
+  </div>
+
+<script>
+  const DIM_KEYS = ["CODE","OPS","ADV","INV","BUILD","GRC","COMM","ARCH"];
+  function likertToSigned(val){ return Number(val) - 3; }
+  function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+
+  // --- Questions (60) ---
+  const questions = [
+    // A) Lifestyle / work environment (1–10)
+    { id: 1,  text: "I’m okay being on-call if the work is interesting.", reverse: false, dims: { OPS: 1 } },
+    { id: 2,  text: "I prefer predictable schedules over urgent firefighting.", reverse: true,  dims: { OPS: 1 } },
+    { id: 3,  text: "I’d rather solve hard problems than have a “chill” job.", reverse: false, dims: { OPS: 0.5, INV: 0.5 } },
+    { id: 4,  text: "I would enjoy rotating through different problems more than specializing deeply.", reverse: false, dims: { OPS: 0.4, ARCH: 0.3, BUILD: 0.3 } },
+    { id: 5,  text: "I’m comfortable making decisions with incomplete information.", reverse: false, dims: { OPS: 0.6, ARCH: 0.4 } },
+    { id: 6,  text: "I dislike being interrupted frequently while working.", reverse: true,  dims: { OPS: 1 } },
+    { id: 7,  text: "I’m fine working independently for long stretches.", reverse: false, dims: { INV: 0.6, BUILD: 0.4 } },
+    { id: 8,  text: "I prefer collaborating closely with teammates most days.", reverse: false, dims: { COMM: 1 } },
+    { id: 9,  text: "I would rather work on long projects than daily tickets.", reverse: false, dims: { BUILD: 1 } },
+    { id: 10, text: "I want my work to be clearly measurable (metrics, KPIs, pass/fail checks).", reverse: false, dims: { ARCH: 0.6, OPS: 0.4 } },
+
+    // B) Motivation / compensation preferences (11–16)
+    { id: 11, text: "Higher pay is worth higher stress.", reverse: false, dims: { OPS: 1 } },
+    { id: 12, text: "I’d take slightly less pay to avoid constant urgency.", reverse: true,  dims: { OPS: 1 } },
+    { id: 13, text: "I want my skills to stay valuable even if tools change.", reverse: false, dims: { ARCH: 1 } },
+    { id: 14, text: "I’m motivated by “winning” against real attackers.", reverse: false, dims: { ADV: 1 } },
+    { id: 15, text: "I’m motivated by building something elegant and reliable.", reverse: false, dims: { BUILD: 1 } },
+    { id: 16, text: "I’m motivated by protecting people/business outcomes more than technical novelty.", reverse: false, dims: { COMM: 0.4, GRC: 0.6 } },
+
+    // C) Day-to-day work preferences (17–36)
+    { id: 17, text: "I enjoy digging through logs to find “what really happened.”", reverse: false, dims: { INV: 1 } },
+    { id: 18, text: "I’d rather build automation than manually repeat tasks.", reverse: false, dims: { CODE: 1, BUILD: 0.5 } },
+    { id: 19, text: "I like writing clear documentation and runbooks.", reverse: false, dims: { COMM: 0.5, GRC: 0.5 } },
+    { id: 20, text: "I enjoy presenting technical findings to non-technical leaders.", reverse: false, dims: { COMM: 1 } },
+    { id: 21, text: "I like reverse-engineering how systems fail.", reverse: false, dims: { INV: 0.7, ARCH: 0.3 } },
+    { id: 22, text: "I enjoy thinking like an attacker to find weak points.", reverse: false, dims: { ADV: 1 } },
+    { id: 23, text: "I would rather tune detections than respond to alerts.", reverse: false, dims: { BUILD: 0.8, INV: 0.2 } },
+    { id: 24, text: "I prefer responding to incidents over preventing them.", reverse: false, dims: { OPS: 0.7, INV: 0.3 } },
+    { id: 25, text: "I enjoy making tools/scripts that save time.", reverse: false, dims: { CODE: 1, BUILD: 0.5 } },
+    { id: 26, text: "I like working with cloud services (AWS/Azure/GCP) and identity controls.", reverse: false, dims: { BUILD: 0.6, ARCH: 0.4 } },
+    { id: 27, text: "I enjoy network-centric work (packets, routing, segmentation).", reverse: false, dims: { BUILD: 0.6, ARCH: 0.4 } },
+    { id: 28, text: "I enjoy endpoint-centric work (EDR, Windows/Linux internals).", reverse: false, dims: { BUILD: 0.6, INV: 0.4 } },
+    { id: 29, text: "I enjoy app-centric work (APIs, code review, SDLC).", reverse: false, dims: { CODE: 0.7, ARCH: 0.3 } },
+    { id: 30, text: "I enjoy vulnerability management: finding, prioritizing, and driving fixes.", reverse: false, dims: { BUILD: 0.6, COMM: 0.4 } },
+    { id: 31, text: "I like threat intel / researching attacker behavior and TTPs.", reverse: false, dims: { INV: 0.7, ADV: 0.3 } },
+    { id: 32, text: "I prefer building guardrails (policy, standards, baselines) over hands-on configs.", reverse: false, dims: { GRC: 0.8, ARCH: 0.2 } },
+    { id: 33, text: "I like creating dashboards, metrics, and visibility.", reverse: false, dims: { ARCH: 0.6, COMM: 0.4 } },
+    { id: 34, text: "I enjoy “hunt” style work where the problem is unclear.", reverse: false, dims: { INV: 0.8, ADV: 0.2 } },
+    { id: 35, text: "I prefer clear procedures over ambiguous investigations.", reverse: true,  dims: { INV: 1 } },
+    { id: 36, text: "I like working cases that require careful evidence handling and accuracy.", reverse: false, dims: { INV: 1 } },
+
+    // D) Skills & identity (37–50)
+    { id: 37, text: "I’m comfortable reading or writing code (even if not a full-time developer).", reverse: false, dims: { CODE: 1 } },
+    { id: 38, text: "I want a role where deep technical skill matters more than meetings.", reverse: false, dims: { BUILD: 0.6, INV: 0.4 } },
+    { id: 39, text: "I enjoy mentoring or enabling others (training, guidance, reviews).", reverse: false, dims: { COMM: 1 } },
+    { id: 40, text: "I enjoy negotiating priorities and influencing teams to fix issues.", reverse: false, dims: { COMM: 1, GRC: 0.2 } },
+    { id: 41, text: "I’m interested in designing secure architectures (tradeoffs, patterns, constraints).", reverse: false, dims: { ARCH: 1, BUILD: 0.3 } },
+    { id: 42, text: "I enjoy quality/precision work where mistakes matter.", reverse: false, dims: { INV: 0.6, BUILD: 0.4 } },
+    { id: 43, text: "I’d rather work on one big system deeply than many systems lightly.", reverse: false, dims: { ARCH: 0.5, INV: 0.5 } },
+    { id: 44, text: "I learn best by building labs and experimenting.", reverse: false, dims: { CODE: 0.5, BUILD: 0.5 } },
+    { id: 45, text: "I get bored if I’m not constantly learning new things.", reverse: false, dims: { OPS: 0.4, ARCH: 0.3, INV: 0.3 } },
+    { id: 46, text: "I’m okay being wrong initially if it helps me discover the truth faster.", reverse: false, dims: { OPS: 0.5, INV: 0.5 } },
+    { id: 47, text: "I like threat modeling: “how could this be abused?”", reverse: false, dims: { ADV: 0.8, ARCH: 0.2 } },
+    { id: 48, text: "I like compliance frameworks and structured requirements (NIST, ISO, etc.).", reverse: false, dims: { GRC: 1 } },
+    { id: 49, text: "I prefer hands-on technical execution over writing policy.", reverse: false, dims: { BUILD: 0.7, CODE: 0.3 } },
+    { id: 50, text: "I enjoy competitive, adversarial challenges (CTFs, exploit thinking, red/blue games).", reverse: false, dims: { ADV: 0.8, CODE: 0.2 } },
+
+    // Extra reliability questions (51–60)
+    { id: 51, text: "I enjoy working with Linux/CLI tools and scripting.", reverse: false, dims: { CODE: 0.7, BUILD: 0.3 } },
+    { id: 52, text: "I like deep traffic analysis (pcaps, protocol details, weird edge cases).", reverse: false, dims: { INV: 0.5, BUILD: 0.5 } },
+    { id: 53, text: "I enjoy hardening systems (baselines, secure configs, STIG-style checklists).", reverse: false, dims: { BUILD: 0.6, GRC: 0.4 } },
+    { id: 54, text: "I enjoy identity/access puzzles (RBAC, SSO, conditional access, least privilege).", reverse: false, dims: { BUILD: 0.6, ARCH: 0.4 } },
+    { id: 55, text: "I enjoy writing detection logic/rules and iterating based on false positives.", reverse: false, dims: { BUILD: 0.8, INV: 0.2 } },
+    { id: 56, text: "I’d rather partner with developers on secure design than run scanners all day.", reverse: false, dims: { CODE: 0.4, ARCH: 0.4, COMM: 0.2 } },
+    { id: 57, text: "I enjoy structured threat modeling for apps/services (assets, trust boundaries, abuse cases).", reverse: false, dims: { ADV: 0.4, ARCH: 0.6 } },
+    { id: 58, text: "I’m comfortable with customer-facing work (briefings, reports, consulting).", reverse: false, dims: { COMM: 1 } },
+    { id: 59, text: "I enjoy building repeatable pipelines (CI/CD, IaC, policy-as-code, automation).", reverse: false, dims: { CODE: 0.7, BUILD: 0.6, ARCH: 0.4 } },
+    { id: 60, text: "I want to specialize deeply in a niche even if it narrows my job options.", reverse: false, dims: { ARCH: 0.4, INV: 0.3, BUILD: 0.3 } },
+  ];
+
+  // --- Roles (15) ---
+  const roles = [
+    { name: "SOC Analyst (Blue Ops)", weights: { OPS: 1.2, INV: 0.9, BUILD: 0.3, COMM: 0.2, ARCH: 0.1, CODE: 0.1, ADV: 0.2, GRC: 0.0 },
+      why: "Fast-paced monitoring + triage + incident handling with lots of log work." },
+
+    { name: "DFIR / Incident Response", weights: { INV: 1.4, OPS: 1.0, COMM: 0.7, BUILD: 0.3, ADV: 0.3, CODE: 0.2, ARCH: 0.1, GRC: -0.1 },
+      why: "Deep investigations under pressure, evidence handling, and clear reporting." },
+
+    { name: "Threat Hunter", weights: { INV: 1.2, ADV: 0.8, BUILD: 0.7, CODE: 0.5, OPS: 0.4, ARCH: 0.2, COMM: 0.2, GRC: -0.1 },
+      why: "Ambiguous problems, attacker behavior, and pattern-finding across telemetry." },
+
+    { name: "Detection Engineer (SIEM / EDR Content)", weights: { BUILD: 1.3, CODE: 0.9, INV: 0.9, ARCH: 0.4, OPS: 0.2, COMM: 0.2, ADV: 0.3, GRC: 0.0 },
+      why: "Building/tuning detections, reducing false positives, and automating workflows." },
+
+    { name: "Cloud Security Engineer", weights: { BUILD: 1.0, ARCH: 1.0, CODE: 0.6, COMM: 0.3, GRC: 0.1, OPS: 0.1, INV: 0.1, ADV: 0.1 },
+      why: "Cloud + identity guardrails, secure patterns, and scalable controls." },
+
+    { name: "IAM Engineer", weights: { BUILD: 0.9, ARCH: 0.8, GRC: 0.3, COMM: 0.3, CODE: 0.2, OPS: 0.0, INV: 0.0, ADV: 0.0 },
+      why: "Identity, access design, RBAC/SSO, and least-privilege enforcement." },
+
+    { name: "DevSecOps / Platform Security", weights: { CODE: 1.3, BUILD: 1.2, ARCH: 0.9, OPS: 0.3, COMM: 0.2, ADV: 0.1, INV: 0.1, GRC: 0.0 },
+      why: "Automation-first security in pipelines, IaC, and repeatable guardrails." },
+
+    { name: "AppSec Engineer", weights: { CODE: 1.1, ARCH: 0.9, ADV: 0.8, COMM: 0.7, BUILD: 0.2, INV: 0.1, OPS: -0.1, GRC: 0.1 },
+      why: "Secure design + threat modeling + working with dev teams to fix risk early." },
+
+    { name: "Penetration Tester", weights: { ADV: 1.4, INV: 0.3, CODE: 0.4, COMM: 0.3, ARCH: 0.2, BUILD: 0.0, OPS: 0.1, GRC: -0.1 },
+      why: "Adversarial testing, exploitation mindset, and clear reporting of impact." },
+
+    { name: "Red Team Operator", weights: { ADV: 1.4, CODE: 0.7, INV: 0.5, OPS: 0.4, COMM: 0.2, ARCH: 0.1, BUILD: 0.0, GRC: -0.1 },
+      why: "Advanced adversary emulation, tooling, tradecraft, and stealthy operations." },
+
+    { name: "Vulnerability Management", weights: { BUILD: 0.6, COMM: 0.8, GRC: 0.4, ARCH: 0.3, OPS: 0.1, INV: 0.1, CODE: 0.1, ADV: 0.0 },
+      why: "Finding/prioritizing risk and driving fixes across teams with strong influence." },
+
+    { name: "Security Architect", weights: { ARCH: 1.5, COMM: 0.9, BUILD: 0.5, GRC: 0.2, CODE: 0.2, INV: 0.1, OPS: -0.1, ADV: 0.1 },
+      why: "Big-picture design, tradeoffs, and setting secure patterns across systems." },
+
+    { name: "GRC / RMF Specialist", weights: { GRC: 1.5, COMM: 1.1, ARCH: 0.2, INV: 0.1, BUILD: -0.1, OPS: -0.3, CODE: -0.1, ADV: -0.1 },
+      why: "Frameworks, requirements, documentation, and stakeholder alignment at scale." },
+
+    { name: "Network Security Engineer", weights: { BUILD: 1.0, INV: 0.5, OPS: 0.4, ARCH: 0.4, COMM: 0.1, CODE: 0.1, ADV: 0.1, GRC: 0.0 },
+      why: "Segmentation, routing/firewalls, traffic visibility, and secure network design." },
+
+    { name: "Endpoint Security Engineer", weights: { BUILD: 1.0, INV: 0.7, OPS: 0.4, ARCH: 0.1, COMM: 0.1, CODE: 0.1, ADV: 0.1, GRC: 0.0 },
+      why: "EDR, hardening, endpoint telemetry, and containment/response at the host level." },
+  ];
+
+  function computeDimMax(){
+    const max = Object.fromEntries(DIM_KEYS.map(k => [k,0]));
+    for(const q of questions){
+      for(const [dim,w] of Object.entries(q.dims)){
+        max[dim] += Math.abs(w) * 2; // signed range [-2..+2]
+      }
+    }
+    return max;
+  }
+  function normalizeDim(raw, maxAbs){
+    if(!maxAbs || maxAbs===0) return 50;
+    const v = ((raw + maxAbs) / (2 * maxAbs)) * 100;
+    return clamp(v,0,100);
+  }
+
+  function countAnswered(){
+    let n = 0;
+    for(const q of questions){
+      const saved = localStorage.getItem(`q${q.id}`);
+      if(saved) n++;
+    }
+    return n;
+  }
+
+  function updateProgress(){
+    const answered = countAnswered();
+    const total = questions.length;
+    const pct = Math.round((answered/total)*100);
+    document.getElementById("progressText").textContent = `${answered}/${total} answered`;
+    document.getElementById("progressPct").textContent = `${pct}%`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
+    document.getElementById("status").textContent =
+      `Progress: ${answered}/${total} answered. Your answers are saved locally as you click.`;
+  }
+
+  function setError(msg){
+    const el = document.getElementById("error");
+    if(!msg){
+      el.style.display = "none";
+      el.textContent = "";
+      return;
+    }
+    el.style.display = "block";
+    el.textContent = msg;
+  }
+
+  function clearMissingMarks(){
+    document.querySelectorAll(".q.missing").forEach(x => x.classList.remove("missing"));
+  }
+
+  function markMissing(ids){
+    clearMissingMarks();
+    for(const id of ids){
+      const el = document.getElementById(`question-${id}`);
+      if(el) el.classList.add("missing");
+    }
+  }
+
+  function getMissingIds(){
+    const missing = [];
+    for(const q of questions){
+      const sel = document.querySelector(`input[name="q${q.id}"]:checked`);
+      if(!sel) missing.push(q.id);
+    }
+    return missing;
+  }
+
+  function jumpToQuestion(id){
+    const el = document.getElementById(`question-${id}`);
+    if(!el) return;
+    el.scrollIntoView({ behavior:"smooth", block:"center" });
+  }
+
+  function applySelectedStylesForQuestion(qid){
+    const labels = document.querySelectorAll(`label[data-q="${qid}"]`);
+    labels.forEach(l => l.classList.remove("selected"));
+    const sel = document.querySelector(`input[name="q${qid}"]:checked`);
+    if(!sel) return;
+    const v = sel.value;
+    const lab = document.querySelector(`label[data-q="${qid}"][data-v="${v}"]`);
+    if(lab) lab.classList.add("selected");
+  }
+
+  function renderQuiz(){
+    const root = document.getElementById("quiz");
+    root.innerHTML = "";
+
+    for(const q of questions){
+      const wrap = document.createElement("div");
+      wrap.className = "q";
+      wrap.id = `question-${q.id}`;
+
+      const title = document.createElement("div");
+      title.className = "q-title";
+      title.textContent = `Q${q.id}. ${q.text}`;
+      wrap.appendChild(title);
+
+      const likert = document.createElement("div");
+      likert.className = "likert";
+
+      const opts = [
+        { v: 1, tag: "SD" },
+        { v: 2, tag: "D"  },
+        { v: 3, tag: "N"  },
+        { v: 4, tag: "A"  },
+        { v: 5, tag: "SA" },
+      ];
+
+      const saved = localStorage.getItem(`q${q.id}`);
+
+      for(const opt of opts){
+        const lab = document.createElement("label");
+        lab.className = `opt opt-${opt.v}`;
+        lab.dataset.q = String(q.id);
+        lab.dataset.v = String(opt.v);
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q${q.id}`;
+        input.value = String(opt.v);
+        if(saved && saved === String(opt.v)) input.checked = true;
+
+        input.addEventListener("change", () => {
+          localStorage.setItem(`q${q.id}`, String(opt.v));
+          applySelectedStylesForQuestion(q.id);
+          updateProgress();
+          // if it was missing, clear highlight
+          wrap.classList.remove("missing");
+          setError("");
+        });
+
+        const num = document.createElement("span");
+        num.className = "num";
+        num.textContent = String(opt.v);
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = opt.tag;
+
+        lab.appendChild(input);
+        lab.appendChild(num);
+        lab.appendChild(tag);
+        likert.appendChild(lab);
+      }
+
+      wrap.appendChild(likert);
+      root.appendChild(wrap);
+
+      // apply selected class based on saved
+      applySelectedStylesForQuestion(q.id);
+    }
+
+    updateProgress();
+  }
+
+  function getAnswersOrNull(){
+    const answers = {};
+    for(const q of questions){
+      const sel = document.querySelector(`input[name="q${q.id}"]:checked`);
+      if(!sel) return null;
+      answers[q.id] = Number(sel.value);
+    }
+    return answers;
+  }
+
+  function scoreQuiz(answers){
+    const raw = Object.fromEntries(DIM_KEYS.map(k => [k,0]));
+    const maxAbs = computeDimMax();
+
+    for(const q of questions){
+      let signed = likertToSigned(answers[q.id]);
+      if(q.reverse) signed = -signed;
+
+      for(const [dim,w] of Object.entries(q.dims)){
+        raw[dim] += signed * w;
+      }
+    }
+
+    const norm = {};
+    for(const dim of DIM_KEYS) norm[dim] = normalizeDim(raw[dim], maxAbs[dim]);
+
+    const centered = {};
+    for(const dim of DIM_KEYS) centered[dim] = (norm[dim] - 50);
+
+    const scoredRoles = roles.map(r => {
+      let match = 0;
+      for(const dim of DIM_KEYS){
+        const w = r.weights[dim] ?? 0;
+        match += w * (centered[dim] ?? 0);
+      }
+      return { ...r, match };
+    }).sort((a,b) => b.match - a.match);
+
+    return { raw, norm, centered, topRoles: scoredRoles.slice(0,3), allRoles: scoredRoles };
+  }
+
+  function fitLabel(match){
+    if(match >= 80) return "Very strong fit";
+    if(match >= 40) return "Strong fit";
+    if(match >= 15) return "Decent fit";
+    if(match >= 0)  return "Weak fit";
+    return "Mismatch";
+  }
+
+  function renderResults(result){
+    const card = document.getElementById("resultsCard");
+    const out = document.getElementById("results");
+    card.style.display = "block";
+
+    const dimsHtml = DIM_KEYS.map(dim => {
+      const pct = Math.round(result.norm[dim]);
+      return `
+        <div>
+          <div class="row" style="justify-content:space-between;">
+            <div><b>${dim}</b> <span class="muted small">(0–100)</span></div>
+            <div class="small">${pct}</div>
+          </div>
+          <div class="bar"><div style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    const rolesHtml = result.topRoles.map((r,i) => {
+      const drivers = DIM_KEYS
+        .map(d => ({ d, c: (r.weights[d] ?? 0) * (result.centered[d] ?? 0), v: result.norm[d] }))
+        .sort((a,b) => b.c - a.c)
+        .filter(x => x.c > 0)
+        .slice(0,4);
+
+      const driverText = drivers.length
+        ? drivers.map(x => `${x.d} (${Math.round(x.v)})`).join(", ")
+        : "No strong positive drivers (answers look very neutral).";
+
+      const matchRounded = Math.round(r.match);
+
+      return `
+        <li style="margin:10px 0;">
+          <b>#${i+1} ${r.name}</b>
+          <div class="small muted"><span class="fit">${fitLabel(r.match)}</span> · Match score: ${matchRounded}</div>
+          <div class="small" style="margin-top:6px;">${r.why}</div>
+          <div class="small muted" style="margin-top:6px;">Top drivers: ${driverText}</div>
+        </li>
+      `;
+    }).join("");
+
+    out.innerHTML = `
+      <div class="grid" style="margin-top:10px;">
+        <div>
+          <h3 style="margin:0 0 10px; font-size:15px;">Top 3 recommendations</h3>
+          <ol class="top3">${rolesHtml}</ol>
+          <div class="hr"></div>
+          <div class="muted small">
+            Prototype note: weights are “reasonable defaults.” Export JSON and paste it back to me if you want the model tuned to be sharper.
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:15px;">Your dimension profile</h3>
+          <div class="grid" style="grid-template-columns:1fr; gap:10px;">${dimsHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function exportJSON(){
+    const answers = getAnswersOrNull();
+    if(!answers){
+      setError("Answer all questions before exporting JSON.");
+      return;
+    }
+    const scored = scoreQuiz(answers);
+    const payload = {
+      version: "crisp-60q",
+      answers,
+      scores: scored.norm,
+      top3: scored.topRoles.map(r => ({ name: r.name, match: r.match })),
+    };
+    await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+    document.getElementById("status").textContent = "Copied JSON to clipboard.";
+  }
+
+  // Wire up
+  renderQuiz();
+  setError("");
+
+  document.getElementById("btnScore").addEventListener("click", () => {
+    setError("");
+    const missing = getMissingIds();
+    if(missing.length){
+      markMissing(missing);
+      setError(`Please answer all questions. Missing: ${missing.slice(0,10).map(x => "Q"+x).join(", ")}${missing.length>10 ? " …" : ""}`);
+      jumpToQuestion(missing[0]);
+      return;
+    }
+    clearMissingMarks();
+    const answers = getAnswersOrNull();
+    const result = scoreQuiz(answers);
+    renderResults(result);
+    document.getElementById("resultsCard").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+
+  document.getElementById("btnNextMissing").addEventListener("click", () => {
+    const missing = getMissingIds();
+    if(!missing.length){
+      setError("");
+      document.getElementById("status").textContent = "All questions are answered.";
+      return;
+    }
+    markMissing(missing);
+    setError(`Next unanswered: Q${missing[0]}`);
+    jumpToQuestion(missing[0]);
+  });
+
+  document.getElementById("btnExport").addEventListener("click", () => {
+    setError("");
+    exportJSON().catch(() => setError("Export failed (clipboard permission?). Try scoring first, then export."));
+  });
+
+  document.getElementById("btnReset").addEventListener("click", () => {
+    for(const q of questions) localStorage.removeItem(`q${q.id}`);
+    document.getElementById("resultsCard").style.display = "none";
+    setError("");
+    renderQuiz();
+    document.getElementById("status").textContent = "Reset complete.";
+  });
+</script>
+</body>
+</html>
